@@ -163,11 +163,11 @@ export default function ListingSearch({ listings }: { listings: Listing[] }) {
             {results.length ? `${results.length} unit${pill.kota ? ` di ${pill.kota}` : ""}` : listings.length ? "Belum ada unit yang cocok" : "Belum ada unit tayang"}
           </h1>
           <p className="mt-0.5 text-[12.5px] text-brand-gray">
-            Harga yang tampil adalah sewa biasa, sudah termasuk biaya layanan barumahID. Peserta RTO bayar sewa program (sewa biasa + setoran DP), 25%-nya jadi saldo DP.
+            Harga sudah termasuk layanan barumahID. Unit berlabel Program RTO: 25% sewa program jadi saldo DP.
           </p>
 
           {results.length ? (
-            <div className="mt-6 grid gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
               {results.map((l) => (
                 <ListingCard key={l.slug} l={l} active={l.slug === selected} onHover={setHover} sizes="(min-width: 1280px) 18vw, (min-width: 640px) 45vw, 90vw" />
               ))}

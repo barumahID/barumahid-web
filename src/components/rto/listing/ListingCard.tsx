@@ -105,7 +105,7 @@ export default function ListingCard({
   };
 
   return (
-    <article className="group/card relative" onMouseEnter={() => onHover?.(l.slug)} onMouseLeave={() => onHover?.(null)}>
+    <article className="group/card relative min-w-0" onMouseEnter={() => onHover?.(l.slug)} onMouseLeave={() => onHover?.(null)}>
       <div
         className={`relative aspect-[20/19] overflow-hidden rounded-2xl bg-brand-cream-warm transition-shadow ${
           active ? "shadow-[0_0_0_2px_#141414]" : ""

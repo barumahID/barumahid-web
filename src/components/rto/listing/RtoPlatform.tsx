@@ -275,7 +275,8 @@ function CardGroup({
         <p className="text-[16px] font-extrabold text-brand-dark">{title}</p>
         {sub && <p className="text-[13px] text-brand-gray">{sub}</p>}
       </div>
-      <div className="mt-3 grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+      {/* grid-cols-1 = minmax(0, 1fr): judul panjang yang dipotong tidak melebarkan kartu di HP */}
+      <div className="mt-3 grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((l) => (
           <ListingCard key={l.slug} l={l} active={l.slug === selected} onSelect={() => onSelect(l.slug)} sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw" />
         ))}
