@@ -168,7 +168,9 @@ export function listingPath(l: Listing): RtoCategory {
 
 const foto = (slug: string, alts: string[]) => alts.map((alt, i) => ({ src: `/images/listing/${slug}/${String(i + 1).padStart(2, "0")}.webp`, alt }));
 
-// Kamar kos baru di Slipi (data user Des 2026): satu lokasi, tiga kamar, ikut Program RTO, bisa ditempati 1 Maret 2027.
+// Kamar kos baru di Slipi (data user Des 2026): satu lokasi, tiga kamar. Listing kos biasa, BUKAN Program RTO (koreksi
+// user): saat ini penuh, bisa dipesan untuk mulai 1 Maret 2027, sama seperti kos Karet Kuningan. Nama di judul (arahan
+// user): Kos Slipi A (loft 2,9 x 3 m), Kos Slipi B (2,9 x 3 m), Kos Slipi C (4 x 4 m); slug tidak diubah supaya tautan lama jalan.
 // Dua kamar 2,9 x 3 m (tipe loft dan tipe biasa, deskripsi sama) dan satu kamar 4 x 4 m. Nama properti dan alamat persis
 // tidak ditulis; titik peta sudah digeser, tiga pin dibuat berdampingan.
 const SLIPI = { kelurahan: "Slipi", kecamatan: "Palmerah", city: "Jakarta Barat" } as const;
@@ -214,10 +216,10 @@ export const LISTINGS: Listing[] = [
     slug: "kos-slipi-kamar-loft",
     category: "siap-berdaya",
     kind: "kos",
-    rtoReady: true,
-    title: "Kamar loft 2,9 x 3 m, kamar mandi dalam",
+    rtoReady: false,
+    title: "Kos Slipi A, kamar loft 2,9 x 3 m, kamar mandi dalam",
     ...SLIPI,
-    status: "tersedia",
+    status: "terisi",
     availableFrom: SLIPI_MULAI,
     kontak: SLIPI_KONTAK,
     sewaPerBulan: 1_900_000,
@@ -226,7 +228,7 @@ export const LISTINGS: Listing[] = [
     utilitasTermasuk: "Belum termasuk listrik dan laundry",
     fasilitas: SLIPI_FASILITAS,
     description:
-      "Kamar kos baru di Slipi, Palmerah, Jakarta Barat. Model loft: kasur 160 x 200 di atas (muat berdua), di bawahnya meja belajar, meja rias, dan tangga yang sekaligus jadi lemari. Luas kamar 2,9 x 3 m, kamar mandi dalam dengan air panas, shower, dan toilet duduk.\nSewa Rp1,9 juta per bulan, belum termasuk listrik dan laundry. Bisa ditempati mulai 1 Maret 2027. Unit ini ikut Program RTO.",
+      "Kamar kos baru di Slipi, Palmerah, Jakarta Barat. Model loft: kasur 160 x 200 di atas (muat berdua), di bawahnya meja belajar, meja rias, dan tangga yang sekaligus jadi lemari. Luas kamar 2,9 x 3 m, kamar mandi dalam dengan air panas, shower, dan toilet duduk.\nSewa Rp1,9 juta per bulan, belum termasuk listrik dan laundry. Saat ini penuh. Tersedia lagi mulai 1 Maret 2027, bisa dipesan dari sekarang lewat kontak unit.",
     rincian: SLIPI_RINCIAN_29,
     photos: foto("kos-slipi-kamar-loft", [
       "Kamar loft: kasur di atas, meja belajar, meja rias, dan tangga lemari di bawah",
@@ -241,10 +243,10 @@ export const LISTINGS: Listing[] = [
     slug: "kos-slipi-kamar-standar",
     category: "siap-berdaya",
     kind: "kos",
-    rtoReady: true,
-    title: "Kamar 2,9 x 3 m, kasur 160 x 200, kamar mandi dalam",
+    rtoReady: false,
+    title: "Kos Slipi B, kamar 2,9 x 3 m, kamar mandi dalam",
     ...SLIPI,
-    status: "tersedia",
+    status: "terisi",
     availableFrom: SLIPI_MULAI,
     kontak: SLIPI_KONTAK,
     sewaPerBulan: 1_900_000,
@@ -253,7 +255,7 @@ export const LISTINGS: Listing[] = [
     utilitasTermasuk: "Belum termasuk listrik dan laundry",
     fasilitas: SLIPI_FASILITAS,
     description:
-      "Kamar kos baru di Slipi, Palmerah, Jakarta Barat. Luas 2,9 x 3 m, kasur 160 x 200 (muat berdua), TV, AC, meja belajar, meja rias, dan lemari baju. Kamar mandi dalam dengan air panas, shower, dan toilet duduk.\nSewa Rp1,9 juta per bulan, belum termasuk listrik dan laundry. Bisa ditempati mulai 1 Maret 2027. Unit ini ikut Program RTO.",
+      "Kamar kos baru di Slipi, Palmerah, Jakarta Barat. Luas 2,9 x 3 m, kasur 160 x 200 (muat berdua), TV, AC, meja belajar, meja rias, dan lemari baju. Kamar mandi dalam dengan air panas, shower, dan toilet duduk.\nSewa Rp1,9 juta per bulan, belum termasuk listrik dan laundry. Saat ini penuh. Tersedia lagi mulai 1 Maret 2027, bisa dipesan dari sekarang lewat kontak unit.",
     rincian: SLIPI_RINCIAN_29,
     photos: foto("kos-slipi-kamar-standar", [
       "Kasur dengan laci, lampu di sandaran, dan rak dinding",
@@ -268,10 +270,10 @@ export const LISTINGS: Listing[] = [
     slug: "kos-slipi-kamar-4x4",
     category: "siap-berdaya",
     kind: "kos",
-    rtoReady: true,
-    title: "Kamar 4 x 4 m, kulkas mini dan smart TV",
+    rtoReady: false,
+    title: "Kos Slipi C, kamar 4 x 4 m, kulkas mini dan smart TV",
     ...SLIPI,
-    status: "tersedia",
+    status: "terisi",
     availableFrom: SLIPI_MULAI,
     kontak: SLIPI_KONTAK,
     sewaPerBulan: 2_250_000,
@@ -280,7 +282,7 @@ export const LISTINGS: Listing[] = [
     utilitasTermasuk: "Belum termasuk listrik",
     fasilitas: ["WiFi", "AC", "Kamar mandi dalam", "Tempat tidur", "Lemari", "Dapur bersama", "Laundry", "Penjaga", "Parkir motor", "Parkir mobil", "Smart TV", "Kulkas mini", "Air panas", "Rooftop"],
     description:
-      "Kamar kos 4 x 4 m di Slipi, Palmerah, Jakarta Barat. Kasur 160 x 200 (bisa berdua), smart TV (YouTube dan Prime Video), kulkas minibar, AC, meja kerja, meja rias, serta lemari dalam dan luar. Kamar mandi dalam dengan kloset duduk, wastafel, dan water heater.\nGratis pembersihan kamar seminggu sekali dan air minum.\nSewa Rp2,25 juta per bulan, belum termasuk listrik. Bisa ditempati mulai 1 Maret 2027. Unit ini ikut Program RTO.",
+      "Kamar kos 4 x 4 m di Slipi, Palmerah, Jakarta Barat. Kasur 160 x 200 (bisa berdua), smart TV (YouTube dan Prime Video), kulkas minibar, AC, meja kerja, meja rias, serta lemari dalam dan luar. Kamar mandi dalam dengan kloset duduk, wastafel, dan water heater.\nGratis pembersihan kamar seminggu sekali dan air minum.\nSewa Rp2,25 juta per bulan, belum termasuk listrik. Saat ini penuh. Tersedia lagi mulai 1 Maret 2027, bisa dipesan dari sekarang lewat kontak unit.",
     rincian: [
       {
         title: "Kamar",
