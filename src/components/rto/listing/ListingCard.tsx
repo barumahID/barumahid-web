@@ -197,6 +197,9 @@ export default function ListingCard({
         {l.status === "terisi" && l.availableFrom && (
           <p className="truncate text-[13px] font-semibold text-build">Tersedia lagi mulai {l.availableFrom}</p>
         )}
+        {l.status === "tersedia" && l.availableFrom && (
+          <p className="truncate text-[13px] font-semibold text-buy-blue">Bisa ditempati mulai {l.availableFrom}</p>
+        )}
         {estimate && (
           <p className="truncate text-[13px] text-credit">
             {estimate.label}: <span className="font-bold">{estimate.value}</span>
