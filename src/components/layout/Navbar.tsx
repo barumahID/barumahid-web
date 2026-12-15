@@ -12,6 +12,26 @@ import { waLink } from "@/data/site";
 import ChannelIcon from "@/components/icons/ChannelIcon";
 import NewsPanel from "./NewsPanel";
 
+/** Panah kecil di baris sub layanan */
+function SubArrow() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="shrink-0 text-brand-mute transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-brand-red"
+      aria-hidden="true"
+    >
+      <path d="M6 3.5 10.5 8 6 12.5" />
+    </svg>
+  );
+}
+
 function Chevron({ open }: { open: boolean }) {
   return (
     <svg
@@ -198,37 +218,44 @@ export default function Navbar() {
                   <Chevron open={serviceOpen} />
                 </button>
                 <div
-                  className={`absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-3 transition-all duration-200 ${
+                  className={`absolute left-1/2 top-full w-[680px] -translate-x-1/2 pt-3 transition-all duration-200 ${
                     serviceOpen ? "visible opacity-100" : "invisible -translate-y-1 opacity-0"
                   }`}
                 >
-                  <div className="grid gap-1 rounded-2xl border border-brand-dark/10 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(20,20,20,0.35)]">
+                  {/* Dua kolom: tiap layanan di atas, sub layanannya berupa daftar dengan keterangan singkat */}
+                  <div className="grid grid-cols-2 gap-2 rounded-2xl border border-brand-dark/10 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(20,20,20,0.35)]">
                     {item.children.map((c) => (
-                      <div key={c.href} className={`rounded-xl p-2 transition-colors hover:bg-brand-cream ${isActive(c.href) ? "bg-brand-cream" : ""}`}>
-                        <Link href={c.href} onClick={closeService} className="group flex items-start gap-4 rounded-lg p-2">
-                          <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-red" aria-hidden="true" />
-                          <span>
-                            <span className="block text-[15px] font-bold text-brand-dark group-hover:text-brand-red">{t(c.label)}</span>
-                            <span className="mt-0.5 block text-[13px] leading-snug text-brand-gray">{t(c.description)}</span>
-                            <span className="mt-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-mute">
-                              {t(c.audience)}
-                            </span>
+                      <div key={c.href} className="flex flex-col rounded-xl bg-brand-cream/70 p-1.5">
+                        <Link
+                          href={c.href}
+                          onClick={closeService}
+                          className={`group block rounded-lg px-3 py-2.5 transition-colors hover:bg-white ${isActive(c.href) ? "bg-white" : ""}`}
+                        >
+                          <span className="flex items-center gap-2 text-[15px] font-extrabold text-brand-dark group-hover:text-brand-red">
+                            <span className="h-2 w-2 shrink-0 rounded-full bg-brand-red" aria-hidden="true" />
+                            {t(c.label)}
                           </span>
+                          <span className="mt-1 block text-[12.5px] leading-snug text-brand-gray">{t(c.description)}</span>
+                          <span className="mt-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-mute">{t(c.audience)}</span>
                         </Link>
-                        {/* Sub layanan: langsung ke bagiannya, tanpa harus scroll halaman */}
                         {c.subs && (
-                          <div className="flex flex-wrap gap-1.5 pb-1 pl-8 pr-2">
+                          <ul className="mx-1.5 mt-1 border-t border-brand-dark/10 pt-1">
                             {c.subs.map((s) => (
-                              <Link
-                                key={s.href}
-                                href={s.href}
-                                onClick={closeService}
-                                className="rounded-full border border-brand-dark/10 bg-white px-3 py-1 text-[12.5px] font-semibold text-brand-dark transition-colors hover:border-brand-red hover:text-brand-red"
-                              >
-                                {t(s.label)}
-                              </Link>
+                              <li key={s.href}>
+                                <Link
+                                  href={s.href}
+                                  onClick={closeService}
+                                  className="group flex items-center justify-between gap-3 rounded-lg px-1.5 py-2 transition-colors hover:bg-white"
+                                >
+                                  <span className="min-w-0">
+                                    <span className="block text-[13.5px] font-bold leading-snug text-brand-dark group-hover:text-brand-red">{t(s.label)}</span>
+                                    <span className="block truncate text-[12px] text-brand-gray">{t(s.hint)}</span>
+                                  </span>
+                                  <SubArrow />
+                                </Link>
+                              </li>
                             ))}
-                          </div>
+                          </ul>
                         )}
                       </div>
                     ))}
@@ -329,24 +356,34 @@ export default function Navbar() {
                 <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-mute">{t(item.label)}</p>
                 <div className="mt-2 grid gap-1">
                   {item.children.map((c) => (
-                    <div key={c.href} className={`rounded-xl px-3 py-3 ${isActive(c.href) ? "bg-brand-cream" : ""}`}>
-                      <Link href={c.href} onClick={() => setMobileOpen(false)} className="block active:opacity-70">
+                    <div key={c.href} className="py-1">
+                      <Link
+                        href={c.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`block rounded-xl px-3 py-2.5 ${isActive(c.href) ? "bg-brand-cream" : "active:bg-brand-cream"}`}
+                      >
                         <span className={`block text-[17px] font-bold ${isActive(c.href) ? "text-brand-red" : "text-brand-dark"}`}>{t(c.label)}</span>
                         <span className="block text-[13px] text-brand-gray">{t(c.description)}</span>
                       </Link>
+                      {/* Sub layanan sebagai daftar bertingkat (bukan chip) */}
                       {c.subs && (
-                        <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        <ul className="ml-4 border-l-2 border-brand-dark/10 pl-2">
                           {c.subs.map((s) => (
-                            <Link
-                              key={s.href}
-                              href={s.href}
-                              onClick={() => setMobileOpen(false)}
-                              className="rounded-full border border-brand-dark/15 bg-white px-3 py-1.5 text-[13px] font-semibold text-brand-dark active:bg-brand-cream"
-                            >
-                              {t(s.label)}
-                            </Link>
+                            <li key={s.href}>
+                              <Link
+                                href={s.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 active:bg-brand-cream"
+                              >
+                                <span className="min-w-0">
+                                  <span className="block text-[15px] font-semibold text-brand-dark">{t(s.label)}</span>
+                                  <span className="block text-[12.5px] text-brand-gray">{t(s.hint)}</span>
+                                </span>
+                                <SubArrow />
+                              </Link>
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       )}
                     </div>
                   ))}

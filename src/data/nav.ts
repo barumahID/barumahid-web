@@ -5,8 +5,11 @@ export interface NavChild {
   label: string;
   description: string;
   audience: string;
-  /** Sub layanan di dropdown (arahan user Okt 2026, masukan pelanggan: layanan di bawah halaman tidak terlihat tanpa scroll) */
-  subs?: { href: string; label: string }[];
+  /**
+   * Sub layanan di dropdown (masukan pelanggan Okt 2026: layanan di bawah halaman tidak terlihat tanpa scroll). Tampil
+   * sebagai daftar rapi dengan keterangan singkat (arahan user Des 2026: jangan seperti chip hasil pencarian).
+   */
+  subs?: { href: string; label: string; hint: string }[];
 }
 
 export interface NavItem {
@@ -22,10 +25,10 @@ export const SERVICE_LINKS: NavChild[] = [
     description: "Sewa sambil menabung DP, lalu miliki rumahnya.",
     audience: "Untuk calon pemilik rumah",
     subs: [
-      { href: "/layanan/rto#siap-berdaya", label: "Rumah Berdaya" },
-      { href: "/layanan/rto#siap-bangun", label: "Rumah Bangun" },
-      { href: "/layanan/rto#siap-beli", label: "Rumah Beli" },
-      { href: "/layanan/rto/cari", label: "Cari unit" },
+      { href: "/layanan/rto#siap-berdaya", label: "Rumah Berdaya", hint: "Ngekos sambil kumpul DP rumah" },
+      { href: "/layanan/rto#siap-bangun", label: "Rumah Bangun", hint: "Punya lahan, bangun bertahap" },
+      { href: "/layanan/rto#siap-beli", label: "Rumah Beli", hint: "Jual beli rumah siap huni" },
+      { href: "/layanan/rto/cari", label: "Cari unit", hint: "Kos dan rumah di peta" },
     ],
   },
   {
@@ -34,9 +37,9 @@ export const SERVICE_LINKS: NavChild[] = [
     description: "Jasa gambar, analisa struktur, renovasi, dan bangun.",
     audience: "Untuk pemilik proyek",
     subs: [
-      { href: "/layanan/contech#renovasi", label: "Renovasi & Bangun" },
-      { href: "/layanan/contech#harga", label: "Gambar, Modelling & Struktur" },
-      { href: "/layanan/contech#konsultasi", label: "miniCAD: denah gratis" },
+      { href: "/layanan/contech#renovasi", label: "Renovasi & Bangun", hint: "Biaya per item, RAB berbasis AHSP" },
+      { href: "/layanan/contech#harga", label: "Gambar, Modelling & Struktur", hint: "Bersama partner Jururancang" },
+      { href: "/layanan/contech#konsultasi", label: "miniCAD", hint: "Denah dan estimasi biaya gratis" },
     ],
   },
 ];
