@@ -254,6 +254,7 @@ function statusNote(l: Listing): string | null {
   if (l.status === "terjual") return "Rumah ini sudah terjual. Cari rumah serupa? Ceritakan kebutuhanmu ke tim kami.";
   if (l.status === "selesai") return "Sudah dibangun di lahan milik pemiliknya lewat jalur Rumah Bangun.";
   if (l.status === "segera") return `${listingStatusLabel(l)}. Belum bisa dipesan, kami kabari saat dibuka.`;
+  if (l.status === "tersedia" && l.availableFrom) return `Bisa ditempati mulai ${l.availableFrom}. Jadwalkan survei dan pesan duluan.`;
   return null;
 }
 
@@ -363,7 +364,8 @@ function PriceCard({ l, waText }: { l: Listing; waText: string }) {
         </p>
       )}
       <div className="mt-5 grid gap-2.5">
-        <ButtonLink href={waLink(cta.text)} variant="red" arrow={false} className="w-full">
+        {/* Unit dengan kontak sendiri (arahan user Des 2026): jadwal survei langsung ke kontak unit */}
+        <ButtonLink href={waLink(cta.text, l.kontak && l.status === "tersedia" ? l.kontak.wa : undefined)} variant="red" arrow={false} className="w-full">
           {cta.label}
         </ButtonLink>
         {l.category === "siap-berdaya" || l.category === "rumah-tujuan" ? (
@@ -377,6 +379,14 @@ function PriceCard({ l, waText }: { l: Listing; waText: string }) {
         )}
       </div>
       {l.status === "tersedia" && <p className="mt-3 text-center text-[12.5px] text-brand-gray">Belum ada pembayaran saat menjadwalkan survei.</p>}
+      {l.kontak && (
+        <p className="mt-2 text-center text-[13px] text-brand-dark">
+          Kontak unit:{" "}
+          <a href={`tel:+${l.kontak.wa}`} className="font-bold underline underline-offset-4 hover:text-brand-red">
+            {l.kontak.tampil}
+          </a>
+        </p>
+      )}
       {rto && (
         <p className="mt-4 border-t border-brand-dark/10 pt-4 text-[12.5px] leading-relaxed text-brand-gray">
           Saldo DP mulai dicatat setelah RTO terbuka: KTP terverifikasi, {RTO_UNLOCK_MONTHS} bulan sewa tepat waktu, dan skor minimal {RTO_UNLOCK_SCORE}.
@@ -398,7 +408,9 @@ export default async function ListingDetailPage({ params }: Props) {
   const rto = listingRto(l) && l.category === "siap-berdaya";
   const facilities = l.fasilitas ?? [];
   const others = all.filter((x) => x.city === l.city && x.slug !== l.slug).slice(0, 10);
-  const waText = `Halo barumahID, saya tertarik dengan unit "${l.title}" (${SITE.url}/layanan/rto/${l.slug}). Bisa jadwalkan survei?`;
+  const waText = l.kontak
+    ? `Halo, saya lihat kamar "${l.title}" di barumahID (${SITE.url}/layanan/rto/${l.slug}). Bisa jadwalkan survei?`
+    : `Halo barumahID, saya tertarik dengan unit "${l.title}" (${SITE.url}/layanan/rto/${l.slug}). Bisa jadwalkan survei?`;
   const dp = l.category === "siap-berdaya" ? dpPerMonth(l.sewaPerBulan) : 0;
   const line = facts(l);
 
