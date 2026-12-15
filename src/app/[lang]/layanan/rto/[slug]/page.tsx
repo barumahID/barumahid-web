@@ -258,16 +258,23 @@ function statusNote(l: Listing): string | null {
   return null;
 }
 
-/** Tombol utama per status: teks dan pesan WhatsApp */
-function primaryCta(l: Listing, waText: string): { label: string; text: string } {
+/** Tombol utama per status: teks, pesan WhatsApp, dan nomor tujuan (kontak unit kalau ada, selain itu admin barumahID) */
+function primaryCta(l: Listing, waText: string): { label: string; text: string; wa?: string } {
   const unit = `"${l.title}" (${SITE.url}/layanan/rto/${l.slug})`;
+  // Unit penuh yang punya kontak sendiri dan tanggal kosong: pesan duluan langsung ke kontak unit
+  if (l.status === "terisi" && l.kontak && l.availableFrom)
+    return {
+      label: "Pesan duluan",
+      text: `Halo, saya lihat kamar ${unit} di barumahID. Saya mau pesan untuk mulai ${l.availableFrom}. Bisa dibantu?`,
+      wa: l.kontak.wa,
+    };
   if (l.status === "terisi") return { label: "Kabari saya", text: `Halo barumahID, saya tertarik dengan unit ${unit}. Tolong kabari kalau sudah bisa disewa.` };
   if (l.status === "terjual") return { label: "Cari rumah serupa", text: `Halo barumahID, saya cari rumah seperti ${unit}. Bisa dibantu?` };
   if (l.status === "selesai") return { label: "Konsultasi Rumah Bangun", text: `Halo barumahID, saya punya lahan dan ingin membangun seperti ${unit}. Bisa konsultasi?` };
   if (l.status === "segera") return { label: "Kabari saya", text: `Halo barumahID, saya tertarik dengan ${unit}. Tolong kabari saat sudah dibuka.` };
   if (l.category === "rumah-tujuan")
     return { label: "Tanya rumah ini", text: `Halo barumahID, saya tertarik dengan ${unit} sebagai rumah tujuan DP program RTO. Bisa dijelaskan?` };
-  return { label: "Jadwalkan survei", text: waText };
+  return { label: "Jadwalkan survei", text: waText, wa: l.kontak?.wa };
 }
 
 const ICON = {
@@ -365,7 +372,7 @@ function PriceCard({ l, waText }: { l: Listing; waText: string }) {
       )}
       <div className="mt-5 grid gap-2.5">
         {/* Unit dengan kontak sendiri (arahan user Des 2026): jadwal survei langsung ke kontak unit */}
-        <ButtonLink href={waLink(cta.text, l.kontak && l.status === "tersedia" ? l.kontak.wa : undefined)} variant="red" arrow={false} className="w-full">
+        <ButtonLink href={waLink(cta.text, cta.wa)} variant="red" arrow={false} className="w-full">
           {cta.label}
         </ButtonLink>
         {l.category === "siap-berdaya" || l.category === "rumah-tujuan" ? (
